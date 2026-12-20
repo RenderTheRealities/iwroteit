@@ -1,17 +1,24 @@
 # iwroteit
 
-Paste a paragraph or report, answer a few quick questions, and get it back in your own voice.
+Paste something you wrote, answer a few quick questions about how you write, and get it back sounding like you.
 
-- `index.html` — the site (voice quiz, rewrite, history; saved in your browser)
-- `api/rewrite.js` — Vercel function that calls the AI (Gemini free tier, Groq or Claude)
-- `creator-egg.js` — "Made by" credit
+Live at [iwroteit.vercel.app](https://iwroteit.vercel.app).
 
-## Vercel environment variables
-Add **one** AI key (the site uses the first one it finds):
-- `GEMINI_API_KEY` — **free**, from aistudio.google.com (recommended)
-- `GROQ_API_KEY` — **free** backup, from console.groq.com
-- `ANTHROPIC_API_KEY` — paid, Claude
+## Files
+
+- `index.html` is the whole site: the voice quiz, the rewrite screen and your history (saved in your browser only).
+- `api/rewrite.js` is the Vercel function that talks to the AI, so the key never reaches the browser.
+- `creator-egg.js` is the "Made by" credit.
+
+## Setting it up on Vercel
+
+Add one AI key under Project → Settings → Environment Variables. The site uses the first one it finds:
+
+- `GEMINI_API_KEY` (free, from aistudio.google.com). This is the one I use.
+- `GROQ_API_KEY` (free backup, from console.groq.com)
+- `ANTHROPIC_API_KEY` (paid)
 
 Optional:
-- `APP_PASSWORD` — locks the site so only you can use your key
-- `MODEL` — override the model (defaults: gemini-3.8-flash / openai/gpt-oss-120b / claude-sonnet-5-5)
+
+- `APP_PASSWORD` locks the site so only you can use your key.
+- `MODEL` picks a different model.
